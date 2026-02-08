@@ -1,0 +1,167 @@
+/* Parkeze Custom Styles - Glassmorphism & Neon Effects */
+
+:root {
+  --neon-green: #00ff88;
+  --neon-cyan: #00d4ff;
+  --neon-blue: #4d8aff;
+  --glass-bg: rgba(20, 20, 35, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Dark Background */
+body {
+  background: linear-gradient(135deg, #0a0a1a, #141428, #1a1a2e);
+  background-attachment: fixed;
+  color: #ffffff;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Neon Glow Button */
+.neon-glow {
+  position: relative;
+  background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5),
+              0 0 40px rgba(0, 212, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.neon-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.8),
+              0 0 60px rgba(0, 212, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* Glow Border */
+.glow-border {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--glass-bg), var(--glass-bg)),
+                    linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+/* Neon Text */
+.neon-text {
+  color: var(--neon-green);
+  text-shadow: 0 0 10px rgba(0, 255, 136, 0.8),
+               0 0 20px rgba(0, 255, 136, 0.6),
+               0 0 30px rgba(0, 255, 136, 0.4);
+}
+
+/* Gradient Overlay */
+.gradient-overlay {
+  background: linear-gradient(135deg, 
+    rgba(0, 255, 136, 0.1) 0%,
+    rgba(0, 212, 255, 0.1) 50%,
+    rgba(77, 138, 255, 0.1) 100%);
+}
+
+/* Animated Gradient Background */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animated-gradient {
+  background: linear-gradient(135deg, #0a0a1a, #141428, #1a1a2e);
+  background-size: 200% 200%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* Pulse Animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.8);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Parking Slot Status Colors */
+.slot-available {
+  background: rgba(0, 255, 136, 0.2);
+  border: 2px solid var(--neon-green);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+}
+
+.slot-occupied {
+  background: rgba(255, 68, 68, 0.2);
+  border: 2px solid #ff4444;
+  box-shadow: 0 0 15px rgba(255, 68, 68, 0.4);
+}
+
+.slot-charging {
+  background: rgba(0, 212, 255, 0.2);
+  border: 2px solid var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Scroll Reveal Animation */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-up {
+  animation: reveal-up 0.8s ease-out forwards;
+}
+
+/* Hover Card Tilt Effect */
+.hover-tilt {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-tilt:hover {
+  transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(1.02);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-blue));
+}
